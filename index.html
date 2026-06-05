@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexaFlow Studio - Modern Digital Agency</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons (for beautiful iconography) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS for animations and tweaks -->
+    <style>
+        .custom-gradient {
+            background: linear-gradient(135deg, #4f46e5 0%, #a855f7 100%);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans transition-colors duration-300">
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-800/50 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-2 cursor-pointer" onclick="scrollToSection('hero')">
+                    <div class="w-10 h-10 rounded-xl custom-gradient flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
+                        <i data-lucide="cpu" class="w-6 h-6 animate-pulse"></i>
+                    </div>
+                    <span class="text-xl sm:text-2xl font-bold tracking-tight bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 bg-clip-text text-transparent">NexaFlow</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#features" class="font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition">Fitur</a>
+                    <a href="#portfolio" class="font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition">Portofolio</a>
+                    <a href="#calculator" class="font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition">Kalkulator Biaya</a>
+                    <a href="#testimonials" class="font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition">Testimoni</a>
+                    <a href="#contact" class="font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition">Kontak</a>
+                </nav>
+
+                <!-- Actions (Theme Toggle & CTA) -->
+                <div class="hidden sm:flex items-center gap-4">
+                    <!-- Theme Toggle Button -->
+                    <button id="themeToggle" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition" aria-label="Toggle theme">
+                        <i id="themeIconSun" data-lucide="sun" class="w-5 h-5 hidden"></i>
+                        <i id="themeIconMoon" data-lucide="moon" class="w-5 h-5"></i>
+                    </button>
+                    <!-- CTA Button -->
+                    <a href="#contact" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white custom-gradient hover:shadow-lg hover:shadow-indigo-500/30 hover:scale-[1.02] transition duration-200">
+                        Mulai Proyek
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center gap-2 sm:hidden">
+                    <button id="themeToggleMobile" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300">
+                        <i id="themeIconSunMobile" data-lucide="sun" class="w-5 h-5 hidden"></i>
+                        <i id="themeIconMoonMobile" data-lucide="moon" class="w-5 h-5"></i>
+                    </button>
+                    <button id="mobileMenuBtn" class="p-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition">
+                        <i data-lucide="menu" id="menuIcon" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-4 pb-6 space-y-3 shadow-xl">
+            <a href="#features" onclick="toggleMobileMenu()" class="block px-4 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900 font-medium">Fitur</a>
+            <a href="#portfolio" onclick="toggleMobileMenu()" class="block px-4 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900 font-medium">Portofolio</a>
+            <a href="#calculator" onclick="toggleMobileMenu()" class="block px-4 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900 font-medium">Kalkulator Biaya</a>
+            <a href="#testimonials" onclick="toggleMobileMenu()" class="block px-4 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900 font-medium">Testimoni</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900 font-medium">Kontak</a>
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-900">
+                <a href="#contact" onclick="toggleMobileMenu()" class="block text-center w-full py-3 rounded-xl text-white custom-gradient font-semibold">Mulai Proyek</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative pt-32 pb-20 sm:pt-40 sm:pb-32 overflow-hidden">
+        <!-- Background Blur Decorative Elements -->
+        <div class="absolute top-1/4 -left-20 w-80 h-80 bg-indigo-500/20 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute top-1/3 -right-20 w-80 h-80 bg-purple-500/20 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-100 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 text-sm font-semibold mb-6 animate-bounce">
+                <span class="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
+                Creative Digital Agency #1 di Indonesia
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6">
+                Ubah Ide Digital Anda <br class="hidden sm:inline">
+                Menjadi <span class="text-gradient">Kenyataan Menakjubkan</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="max-w-2xl mx-auto text-base sm:text-xl text-slate-600 dark:text-slate-400 mb-10 leading-relaxed">
+                Kami membantu bisnis skala UMKM hingga Enterprise membangun website futuristik, aplikasi interaktif, dan brand identity premium untuk memenangkan pasar digital.
+            </p>
+
+            <!-- CTA Actions -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#calculator" class="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-white custom-gradient shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:scale-105 transition duration-200 flex items-center justify-center gap-2">
+                    <i data-lucide="calculator" class="w-5 h-5"></i> Hitung Estimasi Biaya
+                </a>
+                <a href="#portfolio" class="w-full sm:w-auto px-8 py-4 rounded-xl font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition duration-200 flex items-center justify-center gap-2">
+                    Lihat Portofolio <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto p-6 rounded-2xl bg-white dark:bg-slate-900 shadow-xl border border-slate-100 dark:border-slate-800/50">
+                <div class="text-center">
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-indigo-600 dark:text-indigo-400">150+</h3>
+                    <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Proyek Sukses</p>
+                </div>
+                <div class="text-center">
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-indigo-600 dark:text-indigo-400">99%</h3>
+                    <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Kepuasan Klien</p>
+                </div>
+                <div class="text-center">
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-indigo-600 dark:text-indigo-400">5+</h3>
+                    <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Tahun Pengalaman</p>
+                </div>
+                <div class="text-center">
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-indigo-600 dark:text-indigo-400">24/7</h3>
+                    <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Dukungan Teknis</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features / Services Section -->
+    <section id="features" class="py-20 sm:py-28 bg-white dark:bg-slate-900/40 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-base font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wide">Layanan Kami</h2>
+                <p class="mt-2 text-3xl sm:text-5xl font-extrabold">Solusi Digital Komprehensif</p>
+                <p class="mt-4 text-lg text-slate-600 dark:text-slate-400">
+                    Kami menghadirkan solusi digital ujung-ke-ujung yang dirancang khusus untuk mempercepat pertumbuhan bisnis Anda secara kreatif.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="p-8 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 hover:shadow-2xl hover:shadow-indigo-500/5 hover:-translate-y-2 transition duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-100 dark:bg-indigo-950/50 flex items-center justify-center text-indigo-600 dark:text-indigo-400 mb-6 group-hover:custom-gradient group-hover:text-white transition-all duration-300">
+                        <i data-lucide="layout" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Web & App Development</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                        Desain responsif, super cepat, modern, dan dioptimalkan untuk performa SEO serta integrasi API yang seamless.
+                    </p>
+                    <a href="#contact" class="inline-flex items-center gap-2 font-semibold text-indigo-600 dark:text-indigo-400 hover:gap-3 transition-all">Pelajari Lebih Lanjut <i data-lucide="chevron-right" class="w-4 h-4"></i></a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="p-8 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 hover:shadow-2xl hover:shadow-purple-500/5 hover:-translate-y-2 transition duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-950/50 flex items-center justify-center text-purple-600 dark:text-purple-400 mb-6 group-hover:custom-gradient group-hover:text-white transition-all duration-300">
+                        <i data-lucide="palette" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">UI/UX & Branding</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                        Antarmuka menakjubkan yang dirancang berdasarkan riset mendalam untuk memaksimalkan retensi dan kepuasan pengguna.
+                    </p>
+                    <a href="#contact" class="inline-flex items-center gap-2 font-semibold text-purple-600 dark:text-purple-400 hover:gap-3 transition-all">Pelajari Lebih Lanjut <i data-lucide="chevron-right" class="w-4 h-4"></i></a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="p-8 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 hover:shadow-2xl hover:shadow-pink-500/5 hover:-translate-y-2 transition duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-pink-100 dark:bg-pink-950/50 flex items-center justify-center text-pink-600 dark:text-pink-400 mb-6 group-hover:custom-gradient group-hover:text-white transition-all duration-300">
+                        <i data-lucide="trending-up" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Digital Marketing</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                        Iklan bertarget, strategi media sosial, dan kampanye pemasaran data-driven yang dijamin mendatangkan lead potensial.
+                    </p>
+                    <a href="#contact" class="inline-flex items-center gap-2 font-semibold text-pink-600 dark:text-pink-400 hover:gap-3 transition-all">Pelajari Lebih Lanjut <i data-lucide="chevron-right" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 sm:py-28 bg-slate-50 dark:bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-base font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wide">Karya Kami</h2>
+                <p class="mt-2 text-3xl sm:text-5xl font-extrabold">Portofolio Terpilih</p>
+                <p class="mt-4 text-lg text-slate-600 dark:text-slate-400">
+                    Jelajahi hasil karya terbaik kami yang telah membantu mempercepat transformasi bisnis klien kami.
+                </p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+                <button onclick="filterProjects('all')" class="filter-btn px-6 py-2.5 rounded-full text-sm font-semibold border transition-all duration-300 bg-indigo-600 text-white border-indigo-600 dark:bg-indigo-500 dark:border-indigo-500">
+                    Semua
+                </button>
+                <button onclick="filterProjects('web')" class="filter-btn px-6 py-2.5 rounded-full text-sm font-semibold border transition-all duration-300 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-500 text-slate-700 dark:text-slate-300">
+                    Website
+                </button>
+                <button onclick="filterProjects('app')" class="filter-btn px-6 py-2.5 rounded-full text-sm font-semibold border transition-all duration-300 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-500 text-slate-700 dark:text-slate-300">
+                    Mobile App
+                </button>
+                <button onclick="filterProjects('branding')" class="filter-btn px-6 py-2.5 rounded-full text-sm font-semibold border transition-all duration-300 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-500 text-slate-700 dark:text-slate-300">
+                    Design & Branding
+                </button>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 (Web) -->
+                <div class="project-card group overflow-hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 transition duration-300 shadow-lg hover:shadow-xl" data-category="web">
+                    <div class="relative overflow-hidden aspect-video bg-slate-200 dark:bg-slate-800">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="E-Commerce Website" class="object-cover w-full h-full group-hover:scale-110 transition duration-500" onerror="this.src='https://placehold.co/800x450/312e81/ffffff?text=E-Commerce+Project'">
+                        <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center gap-3">
+                            <button onclick="openProjectModal('SaaS E-Commerce Platform', 'Pengembangan platform e-commerce multi-vendor berbasis React dan Node.js yang responsif dan sangat cepat.', 'web')" class="p-3 rounded-full bg-white text-slate-900 shadow-md hover:scale-110 transition">
+                                <i data-lucide="eye" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">Web Development</span>
+                        <h3 class="text-xl font-bold mt-1 text-slate-900 dark:text-white">SaaS E-Commerce Platform</h3>
+                        <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm line-clamp-2">
+                            Membangun ekosistem belanja daring cerdas berkemampuan integrasi payment gateway internasional.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Project 2 (App) -->
+                <div class="project-card group overflow-hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 transition duration-300 shadow-lg hover:shadow-xl" data-category="app">
+                    <div class="relative overflow-hidden aspect-video bg-slate-200 dark:bg-slate-800">
+                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80" alt="Fintech Mobile App" class="object-cover w-full h-full group-hover:scale-110 transition duration-500" onerror="this.src='https://placehold.co/800x450/312e81/ffffff?text=Fintech+App'">
+                        <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center gap-3">
+                            <button onclick="openProjectModal('PayFlow Fintech App', 'Aplikasi keuangan mobile modern dengan keamanan biometrik, transfer cepat, dan pelacakan anggaran otomatis.', 'app')" class="p-3 rounded-full bg-white text-slate-900 shadow-md hover:scale-110 transition">
+                                <i data-lucide="eye" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold text-purple-600 dark:text-purple-400 uppercase tracking-wider">Mobile App</span>
+                        <h3 class="text-xl font-bold mt-1 text-slate-900 dark:text-white">PayFlow Fintech App</h3>
+                        <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm line-clamp-2">
+                            Aplikasi dompet digital masa kini dengan antarmuka futuristik, biometrik log in, dan analytic budget.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Project 3 (Branding) -->
+                <div class="project-card group overflow-hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 transition duration-300 shadow-lg hover:shadow-xl" data-category="branding">
+                    <div class="relative overflow-hidden aspect-video bg-slate-200 dark:bg-slate-800">
+                        <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=80" alt="Brand Redesign" class="object-cover w-full h-full group-hover:scale-110 transition duration-500" onerror="this.src='https://placehold.co/800x450/312e81/ffffff?text=Branding+Project'">
+                        <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center gap-3">
+                            <button onclick="openProjectModal('EcoCosmetics Identity', 'Rebranding kosmetik ramah lingkungan yang menekankan pada kemurnian produk dan keterbukaan bahan organik.', 'branding')" class="p-3 rounded-full bg-white text-slate-900 shadow-md hover:scale-110 transition">
+                                <i data-lucide="eye" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold text-pink-600 dark:text-pink-400 uppercase tracking-wider">Design & Branding</span>
+                        <h3 class="text-xl font-bold mt-1 text-slate-900 dark:text-white">EcoCosmetics Identity</h3>
+                        <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm line-clamp-2">
+                            Identitas visual komprehensif mulai dari kemasan, pedoman logo, hingga materi pemasaran digital.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Cost Calculator Section -->
+    <section id="calculator" class="py-20 sm:py-28 bg-white dark:bg-slate-900/40 relative">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-3xl -z-10"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-base font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wide">Transparansi Biaya</h2>
+                <p class="mt-2 text-3xl sm:text-5xl font-extrabold">Kalkulator Estimasi Biaya</p>
+                <p class="mt-4 text-lg text-slate-600 dark:text-slate-400">
+                    Dapatkan estimasi biaya awal proyek digital Anda secara cepat, transparan, dan dapat disesuaikan dengan kebutuhan budget Anda.
+                </p>
+            </div>
+
+            <!-- Calculator Body -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12">
+                    
+                    <!-- Left: Options Selection -->
+                    <div class="space-y-6">
+                        <!-- Project Type -->
+                        <div>
+                            <label class="block text-sm font-semibold mb-2.5">Pilih Kategori Proyek</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" onclick="selectCalcType('web')" id="calc-type-web" class="calc-type-btn p-3 rounded-xl border-2 border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/20 text-indigo-600 dark:text-indigo-400 font-bold text-xs flex flex-col items-center gap-2">
+                                    <i data-lucide="globe" class="w-5 h-5"></i>
+                                    Web
+                                </button>
+                                <button type="button" onclick="selectCalcType('app')" id="calc-type-app" class="calc-type-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-indigo-500 text-slate-700 dark:text-slate-300 font-bold text-xs flex flex-col items-center gap-2">
+                                    <i data-lucide="smartphone" class="w-5 h-5"></i>
+                                    Mobile App
+                                </button>
+                                <button type="button" onclick="selectCalcType('branding')" id="calc-type-branding" class="calc-type-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-indigo-500 text-slate-700 dark:text-slate-300 font-bold text-xs flex flex-col items-center gap-2">
+                                    <i data-lucide="palette" class="w-5 h-5"></i>
+                                    Branding
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Number of Pages / Mockups Slider -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label id="sliderLabel" class="text-sm font-semibold">Jumlah Halaman (Pages)</label>
+                                <span id="sliderValue" class="text-sm font-bold text-indigo-600 dark:text-indigo-400">5 Halaman</span>
+                            </div>
+                            <input type="range" id="pagesSlider" min="1" max="25" value="5" oninput="calculatePrice()" class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                        </div>
+
+                        <!-- Add-on Features Checkboxes -->
+                        <div class="space-y-3">
+                            <label class="block text-sm font-semibold">Fitur & Layanan Tambahan</label>
+                            
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-100 dark:border-slate-800/80 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer">
+                                <input type="checkbox" id="featureSeo" onchange="calculatePrice()" class="w-4 h-4 rounded text-indigo-600 border-slate-300 focus:ring-indigo-500">
+                                <div>
+                                    <p class="text-sm font-bold">Optimasi SEO Premium</p>
+                                    <p class="text-xs text-slate-500">Tingkatkan performa pencarian Google</p>
+                                </div>
+                            </label>
+
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-100 dark:border-slate-800/80 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer">
+                                <input type="checkbox" id="featureCMS" onchange="calculatePrice()" class="w-4 h-4 rounded text-indigo-600 border-slate-300 focus:ring-indigo-500">
+                                <div>
+                                    <p class="text-sm font-bold">Integrasi CMS / Admin Panel</p>
+                                    <p class="text-xs text-slate-500">Edit isi website sendiri dengan mudah</p>
+                                </div>
+                            </label>
+
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-100 dark:border-slate-800/80 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer">
+                                <input type="checkbox" id="featureSpeed" onchange="calculatePrice()" class="w-4 h-4 rounded text-indigo-600 border-slate-300 focus:ring-indigo-500">
+                                <div>
+                                    <p class="text-sm font-bold">Garansi Kecepatan Super</p>
+                                    <p class="text-xs text-slate-500">Optimasi loading < 1.5 detik</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Right: Pricing Result Card -->
+                    <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-800 flex flex-col justify-between text-center md:text-left">
+                        <div>
+                            <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">ESTIMASI TOTAL BIAYA</span>
+                            <div class="mt-2 flex items-baseline justify-center md:justify-start gap-1">
+                                <span class="text-lg font-extrabold text-indigo-600">Rp</span>
+                                <span id="calcResultPrice" class="text-4xl sm:text-5xl font-extrabold text-indigo-600 dark:text-indigo-400">4.500.000</span>
+                            </div>
+                            <p class="mt-3 text-xs text-slate-500 leading-relaxed">
+                                *Estimasi biaya ini belum termasuk diskon promo dan dapat bervariasi tergantung kerumitan fungsi kustom tambahan.
+                            </p>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 space-y-3">
+                            <p class="text-sm text-slate-600 dark:text-slate-400 font-medium">Tertarik memulai dengan anggaran ini?</p>
+                            <button onclick="applyEstimateToForm()" class="w-full py-3.5 rounded-xl text-sm font-bold text-white custom-gradient hover:shadow-lg hover:shadow-indigo-500/20 active:scale-95 transition">
+                                Kirim Estimasi ini & Mulai Konsultasi
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 sm:py-28 bg-slate-50 dark:bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-base font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wide">Testimoni</h2>
+                <p class="mt-2 text-3xl sm:text-5xl font-extrabold">Ulasan Klien Kami</p>
+                <p class="mt-4 text-lg text-slate-600 dark:text-slate-400">
+                    Mereka yang mempercayakan transformasi digital usahanya bersama NexaFlow.
+                </p>
+            </div>
+
+            <!-- Testimonial Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex gap-1 text-amber-500 mb-6">
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-500"></i>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 italic mb-6">
+                            "Sangat merekomendasikan NexaFlow! Landing page kami dibuat super cepat dan sangat modern. Omset penjualan produk kami meningkat 40% setelah peluncuran web baru ini!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-slate-200 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Client 1" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/100x100/6366f1/ffffff?text=C1'">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white">Siti Rahma</h4>
+                            <p class="text-xs text-slate-500">Owner, HijabStyle.id</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex gap-1 text-amber-500 mb-6">
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-500"></i>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 italic mb-6">
+                            "Aplikasi fintech kami dikerjakan secara profesional dengan tim UI/UX yang luar biasa kooperatif. Desain interaksinya rapi dan lancar tanpa crash."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-slate-200 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Client 2" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/100x100/6366f1/ffffff?text=C2'">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white">Budi Santoso</h4>
+                            <p class="text-xs text-slate-500">Co-Founder, PayFlow</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex gap-1 text-amber-500 mb-6">
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-500"></i>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 italic mb-6">
+                            "Sangat menyukai fleksibilitas harga dan efisiensi komunikasi tim NexaFlow. Integrasi CMS kami berjalan sempurna sehingga admin kami mudah memperbarui info."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-slate-200 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" alt="Client 3" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/100x100/6366f1/ffffff?text=C3'">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white">Irwan Wijaya</h4>
+                            <p class="text-xs text-slate-500">CTO, EduTech Indonesia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 sm:py-28 bg-white dark:bg-slate-900/40 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 sm:gap-20">
+                <!-- Contact info -->
+                <div class="space-y-8">
+                    <div>
+                        <h2 class="text-base font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wide">Hubungi Kami</h2>
+                        <p class="mt-2 text-3xl sm:text-5xl font-extrabold">Mari Mulai Mengobrol</p>
+                        <p class="mt-4 text-lg text-slate-600 dark:text-slate-400">
+                            Punya ide luar biasa atau butuh konsultasi teknis? Kirimkan pesan Anda melalui formulir di samping, tim kami akan merespons dalam kurang dari 24 jam.
+                        </p>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400">
+                                <i data-lucide="mail" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">E-mail Resmi</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">halo@nexaflow.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400">
+                                <i data-lucide="phone" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Hubungi WhatsApp</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">+62 812-3456-7890</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400">
+                                <i data-lucide="map-pin" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Kantor Operasional</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Sudirman Central Business District, Lt. 24, Jakarta Selatan, Indonesia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Contact Form -->
+                <div class="p-6 sm:p-10 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 shadow-xl">
+                    <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="formName" class="block text-sm font-semibold mb-2">Nama Lengkap</label>
+                                <input type="text" id="formName" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                            </div>
+                            <div>
+                                <label for="formEmail" class="block text-sm font-semibold mb-2">E-mail</label>
+                                <input type="email" id="formEmail" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="formCategory" class="block text-sm font-semibold mb-2">Kategori Proyek</label>
+                            <select id="formCategory" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition dark:text-slate-100">
+                                <option value="web" class="dark:bg-slate-900">Website Development</option>
+                                <option value="app" class="dark:bg-slate-900">Mobile App Development</option>
+                                <option value="branding" class="dark:bg-slate-900">Design & Branding</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="formBudget" class="block text-sm font-semibold mb-2">Estimasi Anggaran (Rp)</label>
+                            <input type="text" id="formBudget" placeholder="Masukkan estimasi atau gunakan kalkulator di atas" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                        </div>
+
+                        <div>
+                            <label for="formMessage" class="block text-sm font-semibold mb-2">Pesan Tambahan</label>
+                            <textarea id="formMessage" rows="4" placeholder="Jelaskan kebutuhan fungsional atau preferensi desain Anda..." class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl text-sm font-bold text-white custom-gradient hover:shadow-lg hover:shadow-indigo-500/20 active:scale-95 transition flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i> Kirim Pesan Sekarang
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-slate-100 dark:bg-slate-950 border-t border-slate-200/60 dark:border-slate-900 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                <!-- Branding Col -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2 cursor-pointer" onclick="scrollToSection('hero')">
+                        <div class="w-9 h-9 rounded-lg custom-gradient flex items-center justify-center text-white">
+                            <i data-lucide="cpu" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 bg-clip-text text-transparent">NexaFlow</span>
+                    </div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Kami adalah agensi digital inovatif yang didedikasikan untuk menghadirkan pengalaman visual premium dan performa tanpa batas.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="p-2 rounded-lg bg-slate-200/50 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="p-2 rounded-lg bg-slate-200/50 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="p-2 rounded-lg bg-slate-200/50 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                        <a href="#" class="p-2 rounded-lg bg-slate-200/50 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick links -->
+                <div>
+                    <h4 class="font-bold mb-4 text-slate-900 dark:text-white">Navigasi Cepat</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#features" class="text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition">Fitur & Layanan</a></li>
+                        <li><a href="#portfolio" class="text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition">Portofolio Karya</a></li>
+                        <li><a href="#calculator" class="text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition">Kalkulator Biaya</a></li>
+                        <li><a href="#testimonials" class="text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition">Ulasan Klien</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="font-bold mb-4 text-slate-900 dark:text-white">Bantuan & Dukungan</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition">FAQs / Pertanyaan</a></li>
+                        <li><a href="#" class="text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition">Kebijakan Privasi</a></li>
+                        <li><a href="#" class="text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition">Syarat & Ketentuan</a></li>
+                        <li><a href="#contact" class="text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition">Kontak Layanan</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="font-bold mb-4 text-slate-900 dark:text-white">Langganan Artikel</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Dapatkan tips digital marketing & diskon pembuatan web menarik setiap minggunya.</p>
+                    <div class="flex gap-2">
+                        <input type="email" placeholder="Email Anda" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full">
+                        <button onclick="subscribeNewsletter()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white"><i data-lucide="check" class="w-5 h-5"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom footer bar -->
+            <div class="pt-8 border-t border-slate-200 dark:border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+                <p>&copy; 2026 NexaFlow Studio. Hak Cipta Dilindungi.</p>
+                <div class="flex items-center gap-6">
+                    <p>Dibuat dengan <i data-lucide="heart" class="inline w-3.5 h-3.5 text-rose-500 fill-rose-500"></i> di Jakarta</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Modal for Portfolio -->
+    <div id="projectModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm hidden">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full overflow-hidden border border-slate-200 dark:border-slate-800 shadow-2xl animate-[zoomIn_0.25s_ease-out]">
+            <div class="p-6 sm:p-8 space-y-4">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <span id="modalCategory" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest">WEB</span>
+                        <h3 id="modalTitle" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">SaaS E-Commerce Platform</h3>
+                    </div>
+                    <button onclick="closeProjectModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <!-- Mockup Image Fallback in modal -->
+                <div class="aspect-video w-full rounded-2xl bg-indigo-950 flex items-center justify-center text-white overflow-hidden">
+                    <img id="modalImg" src="" alt="Project Preview" class="object-cover w-full h-full">
+                </div>
+                <p id="modalDesc" class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">
+                    Detail tentang project akan dimuat secara dinamis di sini.
+                </p>
+                <div class="pt-4 flex gap-3">
+                    <a href="#contact" onclick="closeProjectModal()" class="flex-1 py-3 text-center rounded-xl font-bold text-white custom-gradient text-sm hover:shadow-lg transition">Mulai Konsultasi Proyek Ini</a>
+                    <button onclick="closeProjectModal()" class="px-5 py-3 rounded-xl font-bold border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-sm">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Success Toast (Replaces deprecated alert()) -->
+    <div id="toastMessage" class="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-emerald-600 text-white px-5 py-4 rounded-2xl shadow-xl border border-emerald-500/20 translate-y-10 opacity-0 transition-all duration-300 pointer-events-none">
+        <i data-lucide="check-circle" class="w-6 h-6"></i>
+        <div>
+            <h4 class="font-bold text-sm" id="toastTitle">Berhasil!</h4>
+            <p class="text-xs text-emerald-100 mt-0.5" id="toastDesc">Pesan Anda telah dikirim secara aman.</p>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const themeToggle = document.getElementById('themeToggle');
+        const themeToggleMobile = document.getElementById('themeToggleMobile');
+        const themeIconSun = document.getElementById('themeIconSun');
+        const themeIconMoon = document.getElementById('themeIconMoon');
+        const themeIconSunMobile = document.getElementById('themeIconSunMobile');
+        const themeIconMoonMobile = document.getElementById('themeIconMoonMobile');
+        
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+
+        // Calculator State
+        let selectedType = 'web';
+        const calcBasePrices = {
+            web: 3500000,
+            app: 7000000,
+            branding: 2500000
+        };
+        const calcPerUnitPrices = {
+            web: 250000,      // per page
+            app: 450000,      // per mockup screen
+            branding: 150000  // per design asset
+        };
+
+        // Initialize Lucide Icons
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initTheme();
+            calculatePrice();
+        });
+
+        // Scroll to element easily
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Theme Toggle Logic
+        function initTheme() {
+            if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                updateThemeUI(true);
+            } else {
+                document.documentElement.classList.remove('dark');
+                updateThemeUI(false);
+            }
+        }
+
+        function updateThemeUI(isDark) {
+            if (isDark) {
+                themeIconSun.classList.remove('hidden');
+                themeIconMoon.classList.add('hidden');
+                themeIconSunMobile.classList.remove('hidden');
+                themeIconMoonMobile.classList.add('hidden');
+            } else {
+                themeIconSun.classList.add('hidden');
+                themeIconMoon.classList.remove('hidden');
+                themeIconSunMobile.classList.add('hidden');
+                themeIconMoonMobile.classList.remove('hidden');
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.contains('dark');
+            if (isDark) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+                updateThemeUI(false);
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+                updateThemeUI(true);
+            }
+        }
+
+        themeToggle.addEventListener('click', toggleTheme);
+        themeToggleMobile.addEventListener('click', toggleTheme);
+
+        // Mobile Menu Logic
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.setAttribute('data-lucide', 'x');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        // Portfolio Filtering Logic
+        function filterProjects(category) {
+            const cards = document.querySelectorAll('.project-card');
+            const btns = document.querySelectorAll('.filter-btn');
+
+            // Toggle active styles on buttons
+            btns.forEach(btn => {
+                if (btn.textContent.toLowerCase().includes(category === 'all' ? 'semua' : category === 'web' ? 'web' : category === 'app' ? 'app' : 'branding')) {
+                    btn.className = "filter-btn px-6 py-2.5 rounded-full text-sm font-semibold border transition-all duration-300 bg-indigo-600 text-white border-indigo-600 dark:bg-indigo-500 dark:border-indigo-500";
+                } else {
+                    btn.className = "filter-btn px-6 py-2.5 rounded-full text-sm font-semibold border transition-all duration-300 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-500 text-slate-700 dark:text-slate-300";
+                }
+            });
+
+            // Show/Hide project cards
+            cards.forEach(card => {
+                const cardCat = card.getAttribute('data-category');
+                if (category === 'all' || cardCat === category) {
+                    card.style.display = 'block';
+                    card.classList.add('animate-[fadeIn_0.3s_ease-out]');
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Custom modal controls
+        function openProjectModal(title, desc, cat) {
+            const modal = document.getElementById('projectModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDesc = document.getElementById('modalDesc');
+            const modalCategory = document.getElementById('modalCategory');
+            const modalImg = document.getElementById('modalImg');
+
+            modalTitle.textContent = title;
+            modalDesc.textContent = desc;
+            modalCategory.textContent = cat.toUpperCase();
+
+            // Set dynamic unsplash placeholder images to make it look realistic
+            if (cat === 'web') {
+                modalImg.src = "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80";
+            } else if (cat === 'app') {
+                modalImg.src = "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80";
+            } else {
+                modalImg.src = "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=80";
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('hidden');
+        }
+
+        // Interactive Pricing Calculator logic
+        function selectCalcType(type) {
+            selectedType = type;
+            const buttons = document.querySelectorAll('.calc-type-btn');
+            
+            // Toggle active style on calculator type buttons
+            buttons.forEach(btn => {
+                if (btn.id === `calc-type-${type}`) {
+                    btn.className = "calc-type-btn p-3 rounded-xl border-2 border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/20 text-indigo-600 dark:text-indigo-400 font-bold text-xs flex flex-col items-center gap-2";
+                } else {
+                    btn.className = "calc-type-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-indigo-500 text-slate-700 dark:text-slate-300 font-bold text-xs flex flex-col items-center gap-2";
+                }
+            });
+
+            // Change Slider Label based on project type
+            const label = document.getElementById('sliderLabel');
+            if (type === 'web') label.textContent = 'Jumlah Halaman (Pages)';
+            else if (type === 'app') label.textContent = 'Jumlah Desain Layar';
+            else label.textContent = 'Jumlah Material Desain';
+
+            calculatePrice();
+        }
+
+        function calculatePrice() {
+            const slider = document.getElementById('pagesSlider');
+            const valSpan = document.getElementById('sliderValue');
+            const currentUnits = parseInt(slider.value);
+
+            // Update label text in live-time
+            const unitLabel = selectedType === 'web' ? 'Halaman' : selectedType === 'app' ? 'Layar' : 'Aset';
+            valSpan.textContent = `${currentUnits} ${unitLabel}`;
+
+            // Calculation formula
+            let total = calcBasePrices[selectedType] + (currentUnits * calcPerUnitPrices[selectedType]);
+
+            // Feature Add-ons Checkboxes
+            if (document.getElementById('featureSeo').checked) total += 1000000;
+            if (document.getElementById('featureCMS').checked) total += 1500000;
+            if (document.getElementById('featureSpeed').checked) total += 800000;
+
+            // Display formatting (Indonesian Rupiah formatting)
+            const resultDisplay = document.getElementById('calcResultPrice');
+            resultDisplay.textContent = total.toLocaleString('id-ID');
+        }
+
+        function applyEstimateToForm() {
+            const slider = document.getElementById('pagesSlider');
+            const unitLabel = selectedType === 'web' ? 'Halaman' : selectedType === 'app' ? 'Layar' : 'Aset';
+            const price = document.getElementById('calcResultPrice').textContent;
+
+            const categorySelect = document.getElementById('formCategory');
+            categorySelect.value = selectedType;
+
+            const budgetInput = document.getElementById('formBudget');
+            budgetInput.value = `Rp ${price} (${slider.value} ${unitLabel})`;
+
+            const msgTextarea = document.getElementById('formMessage');
+            msgTextarea.value = `Saya ingin memesan proyek kategori ${selectedType.toUpperCase()} sebanyak ${slider.value} ${unitLabel} dengan estimasi biaya Rp ${price}.`;
+
+            scrollToSection('contact');
+        }
+
+        // Custom Toast Alert notification helper
+        function showToast(title, message, isError = false) {
+            const toast = document.getElementById('toastMessage');
+            const toastTitle = document.getElementById('toastTitle');
+            const toastDesc = document.getElementById('toastDesc');
+
+            toastTitle.textContent = title;
+            toastDesc.textContent = message;
+
+            if (isError) {
+                toast.classList.remove('bg-emerald-600', 'border-emerald-500/20');
+                toast.classList.add('bg-rose-600', 'border-rose-500/20');
+            } else {
+                toast.classList.remove('bg-rose-600', 'border-rose-500/20');
+                toast.classList.add('bg-emerald-600', 'border-emerald-500/20');
+            }
+
+            // Animate In
+            toast.classList.remove('opacity-0', 'translate-y-10');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            // Animate Out after 4 seconds
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-10');
+            }, 4000);
+        }
+
+        // Handle Contact Form Submission
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('formName').value;
+            const email = document.getElementById('formEmail').value;
+
+            if (name.trim() === '' || email.trim() === '') {
+                showToast("Kesalahan", "Harap isi nama dan e-mail Anda secara benar.", true);
+                return;
+            }
+
+            // Mock success submission
+            showToast("Pesan Terkirim!", `Terima kasih ${name}, tim kami akan segera menghubungi Anda melalui ${email}.`);
+            
+            // Reset Form fields
+            document.getElementById('contactForm').reset();
+        }
+
+        // Newsletter Subscription Mock
+        function subscribeNewsletter() {
+            showToast("Sukses Langganan", "Terima kasih! Anda akan menerima update penawaran kami di e-mail.");
+        }
+    </script>
+</body>
+</html>
